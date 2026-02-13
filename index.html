@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Love 💖</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Hey My Love 💕</h1>
+  <p>A little digital surprise made just for you 😘</p>
+
+  <button id="musicBtn">🎵 Tap to start love</button>
+
+  <audio id="bgMusic" loop>
+    <source src="music/Sughamanee.m4a" type="audio/mp4">
+  </audio>
+
+  <br><br>
+  <a href="slideshow.html" class="btn">Start the Journey 💘</a>
+</div>
+
+<script>
+document.getElementById("musicBtn").onclick = function() {
+  document.getElementById("bgMusic").play();
+  this.style.display = "none";
+};
+</script>
+
+</body>
+</html>

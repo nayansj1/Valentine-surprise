@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Quiz 😍</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #ffe6f0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff0f5;
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 102, 153, 0.5);
+      width: 90%;
+      max-width: 500px;
+    }
+
+    button, .btn {
+      padding: 10px 20px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 25px;
+      background: #ff6699;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover, .btn:hover {
+      background: #ff3366;
+    }
+
+    #msg {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #ff3366;
+      min-height: 24px;
+    }
+
+    #nextQuestionBtn {
+      display: none; /* hide until an option is clicked */
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Quick Love Quiz 😄</h1>
+  <p id="question">Loading question...</p>
+
+  <div id="options">
+    <!-- Buttons will appear here -->
+  </div>
+
+  <p id="msg"></p>
+
+  <button id="nextQuestionBtn" onclick="nextQuestion()">Next Question ➡️</button>
+
+  <a href="letter.html" id="nextBtn" class="btn" style="display:none;">Read Letter 💌</a>
+</div>
+
+<script>
+const quiz = [
+  { question: "Why do I love you more?", options: ["Because you are awesome 😎", "Because you make me laugh 😂", "All of the above 💯"], answer: 2 },
+  { question: "What makes me happy?", options: ["A surprise gift 🎁", "A sweet message 💌", "Spending time together 💖"], answer: 2 },
+  { question: "What’s my favorite thing about you?", options: ["Your smile 😁", "Your sense of humor 💖", "Your hair 😂"], answer: 1 },
+  { question: "Where do I feel most at peace? 🕊️💖", options: ["With you ❤️", "Anywhere else 🌍", "While sleeping 😴"], answer: 0 },
+  { question: "What do I choose every single day? 💞", options: ["Coffee ☕", "Us 💑", "Sleep 😆"], answer: 1 },
+  { question: "Who is always right? 😌😏", options: ["Me 😌", "You 😎", "Let’s not fight 😂"], answer: 0 },
+  { question: "Drama level? 🎭😂", options: ["Me 💃", "You 🤭", "Both 😆"], answer: 0 },
+  { question: "Who fell in love first? 💘🥹", options: ["Me ❤️", "You 😌", "Same time 💞"], answer: 0 }
+];
+
+let current = 0;
+
+function showQuestion() {
+  document.getElementById("msg").innerHTML = "";
+  document.getElementById("nextQuestionBtn").style.display = "none"; // hide Next button until answer clicked
+
+  if(current < quiz.length) {
+    document.getElementById("question").innerText = quiz[current].question;
+    const optionsDiv = document.getElementById("options");
+    optionsDiv.innerHTML = "";
+    quiz[current].options.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.innerText = opt;
+      btn.onclick = () => checkAnswer(idx);
+      optionsDiv.appendChild(btn);
+      optionsDiv.appendChild(document.createElement("br"));
+      optionsDiv.appendChild(document.createElement("br"));
+    });
+  } else {
+    document.getElementById("question").innerText = "🎉 You did amazing! 🎉";
+    document.getElementById("options").style.display = "none";
+    document.getElementById("nextBtn").style.display = "inline-block";
+  }
+}
+
+function checkAnswer(idx) {
+  const msg = document.getElementById("msg");
+  if(idx === quiz[current].answer) {
+    msg.innerText = "Correct! ❤️";
+  } else {
+    msg.innerText = "Still correct in my eyes 😘";
+  }
+
+  // Hide all option buttons after selection
+  document.querySelectorAll("#options button").forEach(b => b.disabled = true);
+
+  // Show Next Question button
+  document.getElementById("nextQuestionBtn").style.display = "inline-block";
+}
+
+function nextQuestion() {
+  current++;
+  showQuestion();
+}
+
+// Initial load
+showQuestion();
+</script>
+
+</body>
+</html>
